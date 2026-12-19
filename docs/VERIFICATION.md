@@ -6,4 +6,8 @@ December 19, 2026. On macOS 27.3 with Claude Desktop 19.46022.0, the original co
 
 ## Native acceptance
 
-After enabling permissions, verify one right Command dictation into a blank remote document and count the actual sentences. Repeat sequentially. Check a local dictation and manual Command-V separately. Switching sessions or typing before delivery should cancel. Test deliberate Quit, re-opening, crash recovery, sleep and a real login. Treat remote content, compatibility on macOS 26 and hardware lifecycle checks as unverified until observed on this standalone build.
+On December 19, 2026, the operator confirmed that right Command dictation reached remote TextEdit through Apple Screen Sharing on the standalone build at `8af6bbf`. The running helper picked up the permission change automatically. Its checks passed for Screen Sharing, System Events and keyboard access. One speech session ended, followed by one confirmed copy and one paste command. [GitHub Actions 50548234911](https://github.com/mspirek/remote-claude-app-mac/actions/runs/50548234911) passed on the same revision.
+
+## Remaining native checks
+
+Repeat the test with sequential dictations. Check local dictation, manual Command-V and cancellation when switching sessions or typing. Deliberate Quit, reopening, crash recovery, sleep, a real login and remote use on macOS 26 remain unverified on the standalone build.
