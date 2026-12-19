@@ -115,7 +115,6 @@ final class RemoteClaudeMenuBarApp: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--show-menu") { statusItem.button?.performClick(nil) }
     }
 
-
     private func suspendForSessionChange() {
         sessionActive = false
         configureHotkeyTrigger()
@@ -144,7 +143,6 @@ final class RemoteClaudeMenuBarApp: NSObject, NSApplicationDelegate {
             } catch { setStatus("Startup error: \(error)") }
         }
     }
-
 
     func applicationWillTerminate(_ notification: Notification) {
         startupMonitor?.invalidate()
@@ -180,7 +178,10 @@ final class RemoteClaudeMenuBarApp: NSObject, NSApplicationDelegate {
         let trusted = AccessibilityPermission.isTrusted(prompt: true)
         do {
             try SystemEventsAutomation.checkPermission()
-            setStatus(trusted ? "Input permissions OK" : "Enable Accessibility for Remote Claude")
+            setStatus(trusted ? "Screen Sharing and System Events access OK" : AccessibilityPermission.guidance)
+            if trusted {
+                appendLog("Keyboard event preflight: " + (CGPreflightListenEventAccess() ? "allowed" : "unconfirmed"))
+            }
         } catch {
             setStatus("Allow Remote Claude to control System Events")
         }
@@ -198,7 +199,7 @@ final class RemoteClaudeMenuBarApp: NSObject, NSApplicationDelegate {
         cancelSession()
         guard sessionActive, !paused else { setStatus("Paused"); return }
         guard AccessibilityPermission.isTrusted(prompt: false) else {
-            setStatus("Enable Accessibility for Remote Claude")
+            setStatus(AccessibilityPermission.guidance)
             return
         }
         listening = trigger.start(

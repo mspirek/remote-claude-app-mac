@@ -18,7 +18,12 @@ REMOTE_CLAUDE_ENABLE_STARTUP=1 make install-local
 
 The signing step creates and trusts a local code-signing certificate. To use your own signing identity, skip that step and set `REMOTE_CLAUDE_CODESIGN_IDENTITY` to its name before installing. Both apps install together in `~/Applications`. Omit the startup flag on a first install for manual launch.
 
-Choose **RC → Check Input Permissions**. Allow Remote Claude to control System Events and enable **Remote Claude** in **System Settings → Privacy & Security → Accessibility**. If prompted, allow its background item under **General → Login Items**. Recheck permissions after approval.
+Choose **RC → Check Input Permissions**. Allow Remote Claude to control System Events. Then open **System Settings → Privacy & Security**.
+
+- On macOS 27.3, open **System & App Protection Override**, click **+**, select **Remote Claude**, then **Choose Apps → Screen Sharing**. Use the limited grant. See [Apple’s guide to app-specific access](https://support.apple.com/en-us/149699).
+- On earlier systems, enable **Remote Claude** under **Accessibility** or the equivalent device control pane.
+
+If prompted, allow the background item under **General → Login Items**. Recheck permissions after approval and test a real dictation. A successful permission check alone does not verify keyboard event delivery.
 
 ## Dictate
 
