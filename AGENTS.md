@@ -1,0 +1,3 @@
+# Remote Claude contributor instructions
+
+Read [the component ledger](_AGENTS/LEDGER.md), [architecture](docs/ARCHITECTURE.md) and [verification](docs/VERIFICATION.md). Record scope and ownership before changes. Preserve MIT notices. Keep changes native, local and independent. No provider writes, transcript logging, raw key logging, input suppression or blind paste. Require a new dictation signal, one stable plain-text copy and the same focused shared screen. Keep launch services and input permissions under operator control. Run fixtures, the privacy scan and both bundle builds. Verify remote text before claiming end-to-end delivery. Keep private data, local paths, signing identities and generated builds out of public commits.
